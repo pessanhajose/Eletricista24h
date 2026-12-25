@@ -28,7 +28,7 @@
     background:var(--bg);
     color:var(--white);
     font-family:'Work Sans', sans-serif;
-    line-height:1.5;
+    line-height:1.5;5
     overflow-x:hidden;
   }
   h1,h2,h3, .display{
@@ -235,47 +235,12 @@
   }
   .section-head h2{ font-size:clamp(26px,3.6vw,38px); }
 
-  /* Admin toggle + upload de arquivos */
-  .section-head-row{
-    display:flex; align-items:flex-start; justify-content:space-between;
-    gap:16px; max-width:none; margin-bottom:0;
-  }
-  .admin-toggle{
-    display:flex; align-items:center; gap:7px;
-    background:transparent; border:1px solid #ffffff26; color:var(--muted);
-    font-size:12px; font-weight:600; padding:8px 12px; border-radius:8px;
-    white-space:nowrap; opacity:.6; transition:opacity .15s ease, border-color .15s ease, color .15s ease;
-  }
-  .admin-toggle:hover{ opacity:1; border-color:#ffffff44; color:var(--white); }
-  .admin-toggle svg{ width:14px; height:14px; }
-  body.admin-mode .admin-toggle{
-    opacity:1; border-color:var(--yellow); color:var(--yellow); background:#ffd70012;
-  }
-  .admin-hint{
-    display:none; color:var(--yellow); font-size:13px; font-weight:600;
-    margin-top:10px; padding:8px 12px; background:#ffd70014;
-    border:1px dashed #ffd70055; border-radius:8px; max-width:56ch;
-  }
-  body.admin-mode .admin-hint{ display:block; }
-
   .placeholder-content{
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     gap:10px; width:100%; height:100%;
   }
   .media-card.has-media .placeholder-content{ display:none; }
 
-  .edit-badge{
-    display:none; position:absolute; bottom:12px; right:12px; z-index:6;
-    width:42px; height:42px; border-radius:50%;
-    background:var(--yellow); color:var(--stripe);
-    align-items:center; justify-content:center; cursor:pointer;
-    box-shadow:0 8px 18px -4px rgba(0,0,0,.5);
-    transition:transform .15s ease, background .15s ease;
-  }
-  .edit-badge:hover{ transform:scale(1.08); background:var(--yellow-dim); }
-  .edit-badge svg{ width:18px; height:18px; }
-  body.admin-mode .edit-badge{ display:flex; }
-  body.admin-mode .media-card{ outline:1.5px dashed #ffffff2a; outline-offset:-1px; }
   .section-head p{ color:var(--muted); margin-top:14px; font-size:16px; max-width:56ch; }
 
   /* Apresentacao */
@@ -417,7 +382,6 @@
     .cta-band{ flex-direction:column; align-items:flex-start; }
     .cta-band .btn-dark{ width:100%; justify-content:center; }
     .nav{ padding:14px 20px; }
-    .section-head-row{ flex-wrap:wrap; }
   }
 
   @media (max-width: 560px){
@@ -437,8 +401,6 @@
     .cta-band h3{ font-size:22px; }
     .float-wa{ width:52px; height:52px; bottom:16px; right:16px; }
     .float-wa svg{ width:23px; height:23px; }
-    .admin-toggle-label{ display:none; }
-    .admin-toggle{ padding:9px; }
     .logo{ font-size:15px; gap:7px; }
     .logo svg{ width:22px; height:22px; }
     .badge24{ font-size:10.5px; padding:3px 6px; }
@@ -576,17 +538,8 @@
   <section id="fotos" style="background:var(--bg-deep);">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-head-row">
-          <div>
-            <span class="kicker">Trabalhos recentes</span>
+        <span class="kicker">Trabalhos recentes</span>
             <h2>Fotos dos serviços</h2>
-          </div>
-          <button type="button" class="admin-toggle" onclick="toggleAdminMode()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-            <span class="admin-toggle-label">Área do administrador</span>
-          </button>
-        </div>
-        <p class="admin-hint">Modo admin ativo — passe o mouse ou toque em uma caixa e use o botão amarelo para escolher um arquivo do dispositivo.</p>
       </div>
       <div class="card-grid">
         <div class="media-card has-media" id="card-foto-1" data-media-id="foto-1">
@@ -596,10 +549,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="m21 17-4.5-4.5L12 17"></path></svg>
             <span>Fotos</span>
           </div>
-          <label class="edit-badge" for="upload-foto-1" aria-label="Selecionar foto 1 do dispositivo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
-          </label>
-          <input type="file" id="upload-foto-1" accept="image/*" style="display:none" onchange="handleFileSelect('foto-1', this, 'image')">
         </div>
         <div class="media-card has-media" id="card-foto-2" data-media-id="foto-2">
           <img src="foto-2.jpg" alt="Quarto de bebê com iluminação decorativa instalada">
@@ -608,10 +557,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="m21 17-4.5-4.5L12 17"></path></svg>
             <span>Fotos</span>
           </div>
-          <label class="edit-badge" for="upload-foto-2" aria-label="Selecionar foto 2 do dispositivo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
-          </label>
-          <input type="file" id="upload-foto-2" accept="image/*" style="display:none" onchange="handleFileSelect('foto-2', this, 'image')">
         </div>
         <div class="media-card has-media" id="card-foto-3" data-media-id="foto-3">
           <img src="foto-3.jpg" alt="Quadro de disjuntores e interfone instalados">
@@ -620,10 +565,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="m21 17-4.5-4.5L12 17"></path></svg>
             <span>Fotos</span>
           </div>
-          <label class="edit-badge" for="upload-foto-3" aria-label="Selecionar foto 3 do dispositivo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
-          </label>
-          <input type="file" id="upload-foto-3" accept="image/*" style="display:none" onchange="handleFileSelect('foto-3', this, 'image')">
         </div>
       </div>
     </div>
@@ -633,8 +574,7 @@
     <div class="wrap">
       <div class="section-head">
         <span class="kicker">Confira na prática</span>
-        <h2>Vídeos dos atendimentos
-        <p class="admin-hint">Modo admin ativo — use o botão amarelo para escolher um vídeo do dispositivo.</p>
+        <h2>Vídeos dos atendimentos</h2>
       </div>
       <div class="media-card video video-single has-media" id="card-video-1" data-media-id="video-1">
         <video controls preload="metadata" playsinline>
@@ -646,10 +586,6 @@
           <svg class="play" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
           <span style="margin-top:56px;">Vídeo</span>
         </div>
-        <label class="edit-badge" for="upload-video-1" aria-label="Selecionar vídeo do dispositivo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
-        </label>
-        <input type="file" id="upload-video-1" accept="video/*" style="display:none" onchange="handleFileSelect('video-1', this, 'video')">
       </div>
     </div>
   </section>
@@ -738,89 +674,6 @@ function copyPhoneNumber(btn){
   }
 }
 
-/* ---------- Modo administrador (upload de fotos/vídeo) ----------
-   Isso é uma proteção simples do lado do cliente, feita para evitar
-   que visitantes comuns troquem as imagens sem querer. Não é uma
-   autenticação real de servidor — para um site com backend, o ideal
-   é validar isso numa API própria. Troque a senha abaixo. */
-var ADMIN_PASSWORD = "eletricista24h";
-
-function toggleAdminMode(){
-  if(document.body.classList.contains("admin-mode")){
-    document.body.classList.remove("admin-mode");
-    sessionStorage.removeItem("adminMode");
-    return;
-  }
-  var pass = prompt("Digite a senha de administrador:");
-  if(pass === null) return;
-  if(pass === ADMIN_PASSWORD){
-    document.body.classList.add("admin-mode");
-    sessionStorage.setItem("adminMode", "1");
-  } else {
-    alert("Senha incorreta.");
-  }
-}
-
-function setCardImage(mediaId, dataUrl){
-  var card = document.getElementById("card-" + mediaId);
-  if(!card) return;
-  card.classList.add("has-media");
-  var img = card.querySelector("img");
-  if(!img){
-    img = document.createElement("img");
-    img.alt = "Foto do serviço";
-    card.insertBefore(img, card.firstChild);
-  }
-  img.src = dataUrl;
-}
-
-function setCardVideo(mediaId, dataUrl){
-  var card = document.getElementById("card-" + mediaId);
-  if(!card) return;
-  card.classList.add("has-media");
-  var video = card.querySelector("video");
-  if(!video){
-    video = document.createElement("video");
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = "metadata";
-    var source = document.createElement("source");
-    source.type = "video/mp4";
-    video.appendChild(source);
-    card.insertBefore(video, card.firstChild);
-  }
-  video.querySelector("source").src = dataUrl;
-  video.load();
-}
-
-function handleFileSelect(mediaId, inputEl, type){
-  var file = inputEl.files && inputEl.files[0];
-  if(!file) return;
-  var reader = new FileReader();
-  reader.onload = function(e){
-    var dataUrl = e.target.result;
-    if(type === "image"){ setCardImage(mediaId, dataUrl); }
-    else { setCardVideo(mediaId, dataUrl); }
-    try{
-      localStorage.setItem("media_" + mediaId, dataUrl);
-    }catch(err){
-      console.warn("Não foi possível salvar localmente (arquivo muito grande para o localStorage).", err);
-    }
-  };
-  reader.readAsDataURL(file);
-}
-
-document.addEventListener("DOMContentLoaded", function(){
-  if(sessionStorage.getItem("adminMode") === "1"){
-    document.body.classList.add("admin-mode");
-  }
-  ["foto-1", "foto-2", "foto-3"].forEach(function(id){
-    var data = localStorage.getItem("media_" + id);
-    if(data) setCardImage(id, data);
-  });
-  var videoData = localStorage.getItem("media_video-1");
-  if(videoData) setCardVideo("video-1", videoData);
-});
 </script>
 
 </body>
